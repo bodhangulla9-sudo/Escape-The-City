@@ -1,0 +1,334 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#hud {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  z-index: 5;
+}
+
+.stat {
+  background: #101827dd;
+  border: 1px solid #ffffff33;
+  border-radius: 10px;
+  padding: 11px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.stat span {
+  color: #ffd43b;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 20px;
+  background: #ffb703;
+  color: #171717;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.15);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#shopButton {
+  margin-left: auto;
+}
+
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  background: #07111deF;
+}
+
+.screen h1 {
+  font-size: clamp(38px, 8vw, 76px);
+  margin: 0 0 15px;
+  color: #ffd43b;
+  text-shadow: 0 5px 20px #ff8c00aa;
+}
+
+.screen p {
+  max-width: 650px;
+  line-height: 1.6;
+}
+
+.screen button {
+  margin-top: 20px;
+  font-size: 20px;
+  padding: 16px 35px;
+}
+
+.instructions {
+  color: #b9c7d9;
+  font-size: 13px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#abilityHud {
+  position: fixed;
+  z-index: 5;
+  top: 78px;
+  left: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: #101827dd;
+  border: 1px solid #ffffff33;
+  border-radius: 10px;
+  padding: 10px 13px;
+  font-size: 13px;
+}
+
+#abilityName {
+  color: #ffd43b;
+  font-weight: bold;
+}
+
+#abilityStatus {
+  color: #d6e2f0;
+}
+
+#bossHud {
+  position: fixed;
+  top: 85px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  width: min(360px, 80vw);
+  text-align: center;
+}
+
+#bossHud h2 {
+  color: #ff5252;
+  margin: 0 0 8px;
+  text-shadow: 0 2px 8px black;
+}
+
+.bossBar {
+  height: 16px;
+  background: #252525;
+  border: 2px solid white;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+#bossHealth {
+  height: 100%;
+  width: 100%;
+  background: #ff3030;
+  transition: width 0.2s;
+}
+
+#bossHealthText {
+  margin: 5px;
+  font-size: 12px;
+}
+
+#message {
+  position: fixed;
+  z-index: 30;
+  top: 25%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #101827ee;
+  color: #ffd43b;
+  border: 2px solid #ffd43b;
+  border-radius: 14px;
+  padding: 16px 25px;
+  font-weight: bold;
+  font-size: 18px;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+
+#message.show {
+  opacity: 1;
+}
+
+#shop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #000c;
+  padding: 15px;
+}
+
+.shopPanel {
+  position: relative;
+  width: min(850px, 100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  background: #172438;
+  border: 2px solid #ffd43b;
+  border-radius: 18px;
+  padding: 25px;
+  text-align: center;
+}
+
+.shopPanel h1 {
+  color: #ffd43b;
+  margin-top: 5px;
+}
+
+.closeButton {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 8px 12px;
+  background: #ef4444;
+  color: white;
+}
+
+.shopHint {
+  color: #c4d0df;
+  font-size: 13px;
+}
+
+#characterList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.characterCard {
+  background: #26364d;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #ffffff22;
+}
+
+.characterPreview {
+  width: 42px;
+  height: 65px;
+  border-radius: 12px 12px 8px 8px;
+  margin: 5px auto 12px;
+  border: 3px solid #ffffff88;
+}
+
+.characterCard h3 {
+  font-size: 14px;
+  margin: 8px 0;
+}
+
+.characterCard p {
+  color: #ffd43b;
+  font-size: 12px;
+  min-height: 30px;
+}
+
+.characterCard .abilityDescription {
+  color: #d2deed;
+  font-size: 11px;
+  min-height: 45px;
+}
+
+.characterCard button {
+  width: 100%;
+  padding: 9px 5px;
+  font-size: 12px;
+}
+
+#mobileControls {
+  position: fixed;
+  bottom: 18px;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  display: none;
+  justify-content: center;
+  gap: 7px;
+}
+
+#mobileControls button {
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  font-size: 19px;
+  background: #14243ddd;
+  color: white;
+  border: 1px solid #ffffff55;
+}
+
+@media (max-width: 700px) {
+  #mobileControls {
+    display: flex;
+  }
+
+  .stat {
+    padding: 8px;
+    font-size: 10px;
+  }
+
+  #hud {
+    gap: 5px;
+    left: 7px;
+    right: 7px;
+  }
+
+  #shopButton {
+    padding: 9px;
+    font-size: 11px;
+  }
+
+  #abilityHud {
+    top: 70px;
+    left: 7px;
+    font-size: 11px;
+  }
+
+  .shopPanel {
+    padding: 18px 12px;
+  }
+}
