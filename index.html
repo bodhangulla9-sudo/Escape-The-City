@@ -47,7 +47,7 @@
     <p>Collect coins, unlock skins and escape the city!</p>
     <button id="startButton">START GAME</button>
     <p class="instructions">
-      A / D = Move &nbsp; W = Jump &nbsp; S = Slide &nbsp; F = Ability
+      A / D = Move &nbsp; W = Jump &nbsp; S = Slide &nbsp; F = Ability &nbsp; E = Shoot Boss
     </p>
   </div>
 
@@ -62,7 +62,23 @@
       <button id="closeShop" class="closeButton">✕</button>
       <h1>CHARACTER COLLECTION</h1>
       <p>Bank coins: <span id="shopCoins">0</span></p>
-      <p class="shopHint">Skins unlock and equip automatically when you have enough coins.</p>
+
+      <div id="collectionProgress">
+        <h2>COLLECTION PROGRESS</h2>
+        <p id="collectionCount">0 / 15 ORIGINAL SKINS</p>
+        <div class="progressTrack">
+          <div id="collectionBar"></div>
+        </div>
+        <p id="upgradeUnlockMessage">
+          Collect all 15 original skins to unlock V2 and V3 upgrades!
+        </p>
+      </div>
+
+      <p class="shopHint">
+        Original skins unlock automatically when you have enough coins.
+        Collect all 15 to unlock their V2 and V3 upgrades.
+      </p>
+
       <div id="characterList"></div>
     </div>
   </div>
