@@ -40,6 +40,7 @@ canvas {
   padding: 11px;
   font-size: 13px;
   font-weight: bold;
+  backdrop-filter: blur(8px);
 }
 
 .stat span {
@@ -50,20 +51,23 @@ button {
   border: 0;
   border-radius: 10px;
   padding: 12px 20px;
-  background: #ffb703;
+  background: linear-gradient(135deg, #ffd43b, #ff9500);
   color: #171717;
   font-size: 15px;
   font-weight: bold;
   cursor: pointer;
+  transition: transform 0.15s, filter 0.15s;
 }
 
 button:hover {
   filter: brightness(1.15);
+  transform: translateY(-2px);
 }
 
 button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+  transform: none;
 }
 
 #shopButton {
@@ -80,14 +84,15 @@ button:disabled {
   justify-content: center;
   text-align: center;
   padding: 20px;
-  background: #07111deF;
+  background: #07111df2;
+  backdrop-filter: blur(8px);
 }
 
 .screen h1 {
   font-size: clamp(38px, 8vw, 76px);
   margin: 0 0 15px;
   color: #ffd43b;
-  text-shadow: 0 5px 20px #ff8c00aa;
+  text-shadow: 0 5px 25px #ff8c00aa;
 }
 
 .screen p {
@@ -123,6 +128,7 @@ button:disabled {
   border-radius: 10px;
   padding: 10px 13px;
   font-size: 13px;
+  backdrop-filter: blur(8px);
 }
 
 #abilityName {
@@ -161,7 +167,7 @@ button:disabled {
 #bossHealth {
   height: 100%;
   width: 100%;
-  background: #ff3030;
+  background: linear-gradient(90deg, #ff3030, #ff8c00);
   transition: width 0.2s;
 }
 
@@ -200,20 +206,22 @@ button:disabled {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #000c;
+  background: #000d;
   padding: 15px;
+  backdrop-filter: blur(7px);
 }
 
 .shopPanel {
   position: relative;
-  width: min(850px, 100%);
-  max-height: 88vh;
+  width: min(1000px, 100%);
+  max-height: 90vh;
   overflow-y: auto;
-  background: #172438;
+  background: linear-gradient(145deg, #1c2d45, #101b2d);
   border: 2px solid #ffd43b;
   border-radius: 18px;
   padding: 25px;
   text-align: center;
+  box-shadow: 0 15px 60px #0009;
 }
 
 .shopPanel h1 {
@@ -233,28 +241,79 @@ button:disabled {
 .shopHint {
   color: #c4d0df;
   font-size: 13px;
+  line-height: 1.5;
+}
+
+#collectionProgress {
+  margin: 18px auto;
+  max-width: 550px;
+  padding: 16px;
+  background: #0d192b;
+  border: 1px solid #ffffff22;
+  border-radius: 14px;
+}
+
+#collectionProgress h2 {
+  color: #ffd43b;
+  font-size: 17px;
+  margin: 0 0 10px;
+}
+
+#collectionCount {
+  font-weight: bold;
+  color: white;
+}
+
+.progressTrack {
+  height: 13px;
+  background: #35445b;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+#collectionBar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #00d4ff, #70e000);
+  border-radius: 20px;
+  transition: width 0.4s;
+}
+
+#upgradeUnlockMessage {
+  color: #c4d0df;
+  font-size: 12px;
+  margin-bottom: 0;
 }
 
 #characterList {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
   gap: 12px;
   margin-top: 20px;
 }
 
 .characterCard {
-  background: #26364d;
+  position: relative;
+  background: linear-gradient(145deg, #2b405c, #1a2a40);
   padding: 14px;
   border-radius: 12px;
   border: 1px solid #ffffff22;
+  overflow: hidden;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.characterCard:hover {
+  transform: translateY(-3px);
+  border-color: #ffd43b88;
 }
 
 .characterPreview {
-  width: 42px;
-  height: 65px;
-  border-radius: 12px 12px 8px 8px;
+  width: 54px;
+  height: 72px;
+  border-radius: 14px 14px 9px 9px;
   margin: 5px auto 12px;
   border: 3px solid #ffffff88;
+  box-shadow: 0 5px 18px #0005;
 }
 
 .characterCard h3 {
@@ -265,19 +324,53 @@ button:disabled {
 .characterCard p {
   color: #ffd43b;
   font-size: 12px;
-  min-height: 30px;
+  min-height: 25px;
 }
 
 .characterCard .abilityDescription {
   color: #d2deed;
   font-size: 11px;
-  min-height: 45px;
+  min-height: 55px;
+  line-height: 1.5;
 }
 
 .characterCard button {
   width: 100%;
   padding: 9px 5px;
   font-size: 12px;
+}
+
+.upgradeSection {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #ffffff22;
+}
+
+.upgradeSection h4 {
+  color: #ffd43b;
+  margin: 5px 0;
+  font-size: 13px;
+}
+
+.upgradeSection p {
+  color: #d2deed;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.versionTag {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 20px;
+  background: #344a67;
+  color: white;
+  font-size: 10px;
+  font-weight: bold;
+  margin: 3px;
+}
+
+.versionTag.unlocked {
+  background: #176b4b;
 }
 
 #mobileControls {
@@ -330,5 +423,9 @@ button:disabled {
 
   .shopPanel {
     padding: 18px 12px;
+  }
+
+  #characterList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
