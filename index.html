@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escape the City</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="game"></div>
+
+  <div id="hud">
+    <div class="stat">LEVEL: <span id="level">1</span></div>
+    <div class="stat">DISTANCE: <span id="distance">0</span>m</div>
+    <div class="stat">COINS: <span id="coins">0</span></div>
+    <div class="stat">HEALTH: <span id="health">❤️❤️❤️</span></div>
+    <div class="stat">MODE: <span id="modeName">CLASSIC</span></div>
+    <div class="stat">SCORE: <span id="scoreValue">0</span></div>
+    <div class="stat"><span id="bestLabel">BEST LEVEL: </span><span id="bestScoreValue">1</span></div>
+    <div class="stat hidden" id="modeTimerStat">TIME: <span id="modeTimerValue">180s</span></div>
+    <button id="shopButton">SKIN SHOP</button>
+  </div>
+
+  <div id="abilityHud">
+    <div id="abilityName">ABILITY: SPEED BOOST</div>
+    <div id="abilityStatus">Press F to use</div>
+  </div>
+
+  <div id="bossHud" class="hidden">
+    <h2 id="bossTitle">BOSS FIGHT</h2>
+    <div class="bossBar"><div id="bossHealth"></div></div>
+    <p id="bossHealthText">100 / 100</p>
+  </div>
+
+  <div id="message"></div>
+
+  <div id="fatalError" class="hidden" role="alert">
+    <strong>Game loading error</strong>
+    <p id="fatalErrorText">The game could not start. Please refresh the page.</p>
+  </div>
+
+  <section id="startScreen" class="screen">
+    <p class="eyebrow">3 GAME MODES · 10 BOSSES · 45 SKIN FORMS</p>
+    <h1>ESCAPE THE CITY</h1>
+    <p>Choose your challenge. Dodge obstacles, collect coins, unlock skins and defeat bosses.</p>
+    <div class="modeChoices">
+      <button id="startButton" class="modeButton"><strong>CLASSIC MODE</strong><span>Complete all 100 levels and defeat 10 bosses.</span></button>
+      <button id="startScoreButton" class="modeButton"><strong>SCORE MODE</strong><span>Infinite levels. Build your score and recollect skins in a separate collection.</span></button>
+      <button id="startTimeButton" class="modeButton"><strong>TIME ATTACK</strong><span>Survive for 3 minutes and earn the highest score you can.</span></button>
+    </div>
+    <p class="instructions">A / D or ← / →: move · W / Space: jump · S / ↓: slide · F: ability · E: shoot boss · G: V3 bonus power</p>
+  </section>
+
+  <section id="gameOverScreen" class="screen hidden">
+    <p class="eyebrow">YOUR RUN HAS ENDED</p>
+    <h1 id="endTitle">GAME OVER</h1>
+    <p id="endMessage">Try again and get further!</p>
+    <button id="restartButton">PLAY AGAIN</button>
+    <button id="returnToMenuButton" class="secondaryButton">CHANGE MODE</button>
+  </section>
+
+  <section id="shop" class="hidden">
+    <div class="shopPanel">
+      <button id="closeShop" class="closeButton">CLOSE ✕</button>
+      <p class="eyebrow">COLLECT · UPGRADE · ASCEND</p>
+      <h1>CHARACTER SHOP</h1>
+      <p class="shopBalance">Your coins: <strong id="shopCoins">0</strong></p>
+      <p class="shopHint">Unlock original skins with coins. Collect all 15 originals to unlock every V2 Elite skin, then collect all 15 V2 skins to unlock V3 Ascended forms.</p>
+      <div id="characterList"></div>
+    </div>
+  </section>
+
+  <div id="mobileControls">
+    <button data-action="left" aria-label="Move left">◀</button>
+    <button data-action="right" aria-label="Move right">▶</button>
+    <button data-action="jump" aria-label="Jump">⬆</button>
+    <button data-action="slide" aria-label="Slide">⬇</button>
+    <button data-action="ability" aria-label="Use ability">F</button>
+  </div>
+
+  <script>
+    // Show startup errors on-screen so a failed module does not look like a frozen game.
+    function showGameError(message) {
+      const panel = document.getElementById("fatalError");
+      const text = document.getElementById("fatalErrorText");
+      if (panel && text) {
+        text.textContent = String(message || "Unknown loading error");
+        panel.classList.remove("hidden");
+      }
+    }
+    window.addEventListener("error", (event) => {
+      showGameError(event.message || "A script or graphics error occurred.");
+    });
+    window.addEventListener("unhandledrejection", (event) => {
+      showGameError(event.reason?.message || event.reason || "A loading request failed.");
+    });
+  </script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
